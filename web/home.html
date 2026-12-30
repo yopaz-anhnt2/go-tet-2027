@@ -1,0 +1,25 @@
+{{define "content"}}
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Đem một chút <em>xuân</em> về nhà.</h1>
+    <p>Những hộp quà mang sắc Tết, dành cho lời chúc đầu năm và các cuộc gặp mặt thật lâu.</p>
+    <a class="button button-primary" href="#bo-suu-tap">Xem các món quà <span aria-hidden="true">↗</span></a>
+    <div class="hero-foot"><span class="hero-rule" aria-hidden="true"></span>Giá minh họa cho trải nghiệm đặt mua thử</div>
+  </div>
+  <div class="hero-visual"><img src="/images/hero-wrap.webp" alt="Hộp quà hoa xuân bên chén trà và đĩa mứt" width="1680" height="940" fetchpriority="high"><div class="hero-seal">TẾT<br>2027</div></div>
+</section>
+
+<section class="catalog wrap" id="bo-suu-tap" aria-labelledby="catalog-title">
+  <div class="section-heading"><div><h2 id="catalog-title">Chọn món cho ngày đầu năm</h2><p>Bốn gợi ý quà Tết để thử luồng đặt mua.</p></div><span class="section-count">04 MÓN QUÀ</span></div>
+  <div class="product-grid">
+  {{range .Products}}
+    <article class="product-card">
+      <a class="product-image" href="/order/{{.Slug}}" aria-label="Xem {{.Name}}"><img src="/images/{{.ImageFile}}" alt="{{.Name}}" width="1536" height="1024" loading="lazy"></a>
+      <div class="product-body"><div class="product-meta"><span>{{.Note}}</span><span>QUÀ XUÂN</span></div><h3>{{.Name}}</h3><p>{{.Description}}</p><div class="product-bottom"><div><small>Giá minh họa</small><strong>{{money .PriceVND}}</strong></div><a class="product-link" href="/order/{{.Slug}}" aria-label="Đặt mua {{.Name}}">Đặt mua <span aria-hidden="true">↗</span></a></div></div>
+    </article>
+  {{end}}
+  </div>
+</section>
+
+<section class="info-section" id="gioi-thieu"><div class="wrap info-inner"><div class="info-symbol" aria-hidden="true">NX</div><div><h2>Đặt thử, lưu đơn thật</h2><p>Chọn sản phẩm, điền thông tin mẫu và hoàn tất để kiểm tra đơn được lưu trong PostgreSQL. Ảnh sản phẩm được phục vụ từ bucket S3 riêng của dự án.</p></div><a href="#bo-suu-tap">Chọn một món quà <span aria-hidden="true">↗</span></a></div></section>
+{{end}}

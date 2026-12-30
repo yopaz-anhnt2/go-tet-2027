@@ -1,0 +1,21 @@
+{{define "layout"}}<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e6">
+  <meta name="description" content="Bộ sưu tập quà Tết và luồng đặt mua thử nghiệm của Nhà Xuân.">
+  <title>{{.Title}} · Nhà Xuân</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Đi tới nội dung</a>
+  <div class="notice-bar">Bản thử nghiệm · Đơn hàng chỉ dùng để kiểm tra, không thanh toán hoặc giao hàng</div>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="Nhà Xuân, về trang chủ"><span class="brand-mark" aria-hidden="true">NX</span><span>NHÀ XUÂN<small>QUÀ TẾT 2027</small></span></a>
+    <nav aria-label="Điều hướng chính"><a href="/#bo-suu-tap">Bộ sưu tập</a><a href="/#gioi-thieu">Về trang này</a></nav>
+  </header>
+  <main id="main">{{template "content" .}}</main>
+  <footer class="site-footer"><div class="wrap footer-inner"><div><strong>Nhà Xuân</strong><p>Một góc nhỏ cho những món quà đầu năm.</p></div><p>Trang thử nghiệm PostgreSQL &amp; S3 · Không xử lý thanh toán</p></div></footer>
+</body>
+</html>{{end}}

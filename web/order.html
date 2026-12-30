@@ -1,0 +1,19 @@
+{{define "content"}}
+<div class="wrap page-back"><a href="/#bo-suu-tap">← Trở lại bộ sưu tập</a></div>
+<section class="checkout wrap" aria-labelledby="checkout-title">
+  <div class="checkout-main"><h1 id="checkout-title">Đặt một món quà xuân.</h1><p class="checkout-intro">Hoàn tất thông tin để lưu một đơn thử nghiệm. Không có bước thanh toán và giao hàng.</p>
+    {{if .Error}}<div class="form-error" role="alert">{{.Error}}</div>{{end}}
+    <form action="/orders" method="post" class="order-form">
+      <input type="hidden" name="product_slug" value="{{.Product.Slug}}">
+      <div class="honeypot" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="form-row"><label for="name">Tên người nhận <span>*</span></label><input id="name" name="name" type="text" minlength="2" maxlength="80" required autocomplete="name" value="{{.Form.Name}}" placeholder="Ví dụ: Nguyễn An"></div>
+      <div class="form-row"><label for="phone">Số điện thoại <span>*</span></label><input id="phone" name="phone" type="tel" inputmode="tel" pattern="0[0-9]{9,10}" required autocomplete="tel" value="{{.Form.Phone}}" placeholder="Ví dụ: 0900000000"></div>
+      <div class="form-row"><label for="address">Địa chỉ nhận <span>*</span></label><input id="address" name="address" type="text" minlength="8" maxlength="200" required autocomplete="street-address" value="{{.Form.Address}}" placeholder="Ví dụ: 12 Đường Hoa, Quận 1"></div>
+      <div class="form-row quantity-row"><label for="quantity">Số lượng <span>*</span></label><input id="quantity" name="quantity" type="number" min="1" max="10" required value="{{.Form.Quantity}}"></div>
+      <p class="privacy-note">Đây là bản thử nghiệm. Vui lòng dùng thông tin mẫu, không nhập dữ liệu cá nhân thật.</p>
+      <button type="submit" class="button button-primary submit-button">Lưu đơn thử <span aria-hidden="true">↗</span></button>
+    </form>
+  </div>
+  <aside class="checkout-summary" aria-label="Sản phẩm đã chọn"><img src="/images/{{.Product.ImageFile}}" alt="{{.Product.Name}}" width="1536" height="1024"><div><span class="summary-label">MÓN QUÀ ĐÃ CHỌN</span><h2>{{.Product.Name}}</h2><p>{{.Product.Description}}</p><div class="summary-price"><span>Đơn giá minh họa</span><strong>{{money .Product.PriceVND}}</strong></div></div></aside>
+</section>
+{{end}}

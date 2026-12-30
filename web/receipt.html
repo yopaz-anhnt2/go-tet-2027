@@ -1,0 +1,3 @@
+{{define "content"}}
+<section class="receipt wrap" aria-labelledby="receipt-title"><div class="receipt-card"><div class="receipt-symbol" aria-hidden="true">ĐÃ LƯU</div><h1 id="receipt-title">Đơn thử đã được lưu.</h1><p>Thông tin đơn đã ghi vào PostgreSQL. Đây là bản thử nghiệm, không có thanh toán hay giao hàng.</p><dl><div><dt>Mã đơn</dt><dd class="order-id">{{.Receipt.ID}}</dd></div><div><dt>Món quà</dt><dd>{{.Receipt.ProductName}}</dd></div><div><dt>Số lượng</dt><dd>{{.Receipt.Quantity}}</dd></div><div><dt>Tổng minh họa</dt><dd>{{money .Receipt.TotalVND}}</dd></div></dl><a class="button button-primary" href="/">Xem thêm quà Tết <span aria-hidden="true">↗</span></a></div></section>
+{{end}}
